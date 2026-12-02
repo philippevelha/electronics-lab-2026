@@ -84,7 +84,7 @@ begin
     --------------------------------------------------------------------------------
     -- Instantiate the DUT
     --------------------------------------------------------------------------------
-    dut : entity work.MODULE_NAME(architecture_name)
+    dut : entity work.Parking_Controller(Behavioral)
         port map (
             -- Inputs  
             YOUR_MODULE_clk               => Clk,
