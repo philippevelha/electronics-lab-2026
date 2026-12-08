@@ -217,5 +217,62 @@ begin
         end case;
     end process;
 
+    -- Task 4: exit gate Gout1 state machine
+    gout1: process(state_Gout1, sensor_A_Gout1, sensor_B_Gout1,
+                   payment_done, car_count)
+    begin
+        -- Default values
+        next_state_Gout1 <= state_Gout1;
+        barrier_Gout1 <= '0';
+        payment_request_Gout1 <= '0';
+        payment_accepted_Gout1 <= '0';
+        dec_Gout1 <= '0';
+
+        case state_Gout1 is
+            when IDLE =>
+                -- Car at the exit, and there is at least one car inside
+                if sensor_A_Gout1 = '1' and car_count > 0 then
+                    next_state_Gout1 <= WAIT_PAYMENT;
+                end if;
+
+            when WAIT_PAYMENT =>
+                payment_request_Gout1 <= '1'; -- Turn on payment light
+                if payment_done = '1' then
+                    next_state_Gout1 <= PAYMENT_OK;
+                elsif sensor_A_Gout1 = '0' then
+                    -- Car left without paying: go back to IDLE, otherwise
+                    -- the next payment (payment_done is shared by both
+                    -- exits) would open this barrier with no car here
+                    next_state_Gout1 <= IDLE;
+                end if;
+
+            when PAYMENT_OK =>
+                payment_accepted_Gout1 <= '1';
+                -- Barrier opens here: sensor B is after the barrier
+                barrier_Gout1 <= '1';
+                if sensor_B_Gout1 = '1' then
+                    next_state_Gout1 <= CAR_EXITING;
+                end if;
+
+            when CAR_EXITING =>
+                barrier_Gout1 <= '1'; -- Keep barrier open
+                if sensor_A_Gout1 = '0' and sensor_B_Gout1 = '1' then
+                    -- Car fully past the barrier
+                    next_state_Gout1 <= CAR_EXITED;
+                elsif sensor_A_Gout1 = '1' and sensor_B_Gout1 = '0' then
+                    -- Car is reversing (it already paid)
+                    next_state_Gout1 <= PAYMENT_OK;
+                end if;
+
+            when CAR_EXITED =>
+                barrier_Gout1 <= '1';
+                if sensor_B_Gout1 = '0' then
+                    -- Car cleared sensor B: count it and close the barrier
+                    dec_Gout1 <= '1';
+                    next_state_Gout1 <= IDLE;
+                end if;
+        end case;
+    end process;
+
 end architecture;
 
