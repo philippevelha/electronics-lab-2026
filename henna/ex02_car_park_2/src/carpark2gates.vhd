@@ -170,5 +170,52 @@ begin
         end case;
     end process;
 
+    -- Task 3: entry gate Gin2 state machine (same as Gin1)
+    gin2: process(state_Gin2, sensor_A_Gin2, sensor_B_Gin2,
+                  sensor_A_Gin2_prev, sensor_B_Gin2_prev, car_count)
+    begin
+        -- Default values
+        next_state_Gin2 <= state_Gin2;
+        barrier_Gin2 <= '0';
+        inc_Gin2 <= '0';
+
+        case state_Gin2 is
+            when IDLE =>
+                -- Check for car arrival and capacity
+                if sensor_A_Gin2 = '1' and car_count < PARKING_CAPACITY then
+                    next_state_Gin2 <= CAR_DETECTED;
+                end if;
+
+            when CAR_DETECTED =>
+                -- Barrier opens here: sensor B is after the barrier,
+                -- so the car cannot reach it while the barrier is closed
+                barrier_Gin2 <= '1';
+                if sensor_B_Gin2 = '1' then
+                    next_state_Gin2 <= CAR_ENTERING;
+                elsif sensor_A_Gin2 = '0' then
+                    -- Car left without entering
+                    next_state_Gin2 <= IDLE;
+                end if;
+
+            when CAR_ENTERING =>
+                barrier_Gin2 <= '1'; -- Keep barrier open
+                if sensor_A_Gin2 = '0' and sensor_B_Gin2 = '1' then
+                    -- Car fully past the barrier
+                    next_state_Gin2 <= CAR_ENTERED;
+                elsif sensor_A_Gin2 = '1' and sensor_B_Gin2 = '0' then
+                    -- Car is reversing
+                    next_state_Gin2 <= CAR_DETECTED;
+                end if;
+
+            when CAR_ENTERED =>
+                barrier_Gin2 <= '1';
+                if sensor_B_Gin2 = '0' then
+                    -- Car cleared sensor B: count it and close the barrier
+                    inc_Gin2 <= '1';
+                    next_state_Gin2 <= IDLE;
+                end if;
+        end case;
+    end process;
+
 end architecture;
 
