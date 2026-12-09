@@ -8,6 +8,7 @@ architecture sim of parking_tb_case2 is
 
     signal clk  : std_logic := '0';
     signal nrst : std_logic := '0';
+    signal done : boolean   := false;  
 
     signal sensor_A_Gin1,  sensor_B_Gin1  : std_logic := '0';
     signal sensor_A_Gin2,  sensor_B_Gin2  : std_logic := '0';
@@ -65,7 +66,14 @@ begin
             display          => display
         );
 
-    clk <= not clk after 5 ns;
+    clk_proc : process
+    begin
+        while not done loop
+            clk <= '0'; wait for 5 ns;
+            clk <= '1'; wait for 5 ns;
+        end loop;
+        wait;
+    end process;
 
     stimulus: process
     begin
@@ -142,6 +150,7 @@ begin
         report "Scenario 6 done";
 
         report "TB finished";
+        done <= true;
         wait;
     end process;
 

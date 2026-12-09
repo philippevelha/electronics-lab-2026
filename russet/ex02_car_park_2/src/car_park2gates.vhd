@@ -141,33 +141,37 @@ begin
     -- =================================================================================
     -- Input Gate Gin1 FSM
     -- =================================================================================
-    gin1 : process(state_Gin1, sensor_A_Gin1, sensor_B_Gin1, sensor_A_Gin1_prev,
+    gin1 : process(state_Gin1, state_Gin2, sensor_A_Gin1, sensor_B_Gin1, sensor_A_Gin1_prev,
             sensor_B_Gin1_prev, car_count)
+        variable other_busy : integer range 0 to 1;  -- Gin2 already holds a spot
+        variable other_req  : integer range 0 to 1;  -- same, used when leaving IDLE
     begin
         -- Default values (Moore-style: outputs depend on the state, plus the capacity check)
         next_state_Gin1 <= state_Gin1;
         barrier_Gin1    <= '0';
         inc_Gin1        <= '0';
+        if state_Gin2 /= IDLE then other_busy := 1; else other_busy := 0; end if;
+        other_req := other_busy;  -- Gin1 has priority on a simultaneous request
 
         case state_Gin1 is
 
-            -- Waiting for a car; only react if there is at least one free spot
+            -- Waiting for a car; only react if a spot is free AND not reserved by the other gate
             when IDLE =>
-                if sensor_A_Gin1 = '1' and car_count < PARKING_CAPACITY then
+                if sensor_A_Gin1 = '1' and car_count + other_req < PARKING_CAPACITY then
                     next_state_Gin1 <= CAR_DETECTED;
                 end if;
 
-            -- Car in front of the barrier: open it (only while a spot is free)
+            -- Car in front of the barrier: open it (only while its spot is still guaranteed)
             when CAR_DETECTED =>
-                if car_count < PARKING_CAPACITY then
+                if car_count + other_busy < PARKING_CAPACITY then
                     barrier_Gin1 <= '1';
                 end if;
 
                 if sensor_B_Gin1 = '1' then
                     -- Car reached the rear sensor: it is passing through
                     next_state_Gin1 <= CAR_ENTERING;
-                elsif sensor_A_Gin1 = '0' or car_count >= PARKING_CAPACITY then
-                    -- Car left, or the other entry gate took the last spot
+                elsif sensor_A_Gin1 = '0' or car_count + other_busy >= PARKING_CAPACITY then
+                    -- Car left, or the spot is no longer available
                     next_state_Gin1 <= IDLE;
                 end if;
 
@@ -175,7 +179,6 @@ begin
             when CAR_ENTERING =>
                 barrier_Gin1 <= '1';
                 if sensor_A_Gin1 = '0' and sensor_B_Gin1 = '1' then
-                    -- Car has fully passed sensor A
                     next_state_Gin1 <= CAR_ENTERED;
                 elsif sensor_A_Gin1 = '1' and sensor_B_Gin1 = '0' then
                     -- Car reversed out
@@ -197,33 +200,41 @@ begin
     -- =================================================================================
     -- Input Gate Gin2 FSM
     -- =================================================================================
-    gin2 : process(state_Gin2, sensor_A_Gin2, sensor_B_Gin2, sensor_A_Gin2_prev,
+    gin2 : process(state_Gin2, state_Gin1, sensor_A_Gin1, sensor_A_Gin2, sensor_B_Gin2, sensor_A_Gin2_prev,
             sensor_B_Gin2_prev, car_count)
+        variable other_busy : integer range 0 to 1;  -- Gin1 already holds a spot
+        variable other_req  : integer range 0 to 1;  -- Gin1 holds a spot or starts this cycle
     begin
         -- Default values (Moore-style: outputs depend on the state, plus the capacity check)
         next_state_Gin2 <= state_Gin2;
         barrier_Gin2    <= '0';
         inc_Gin2        <= '0';
+        if state_Gin1 /= IDLE then other_busy := 1; else other_busy := 0; end if;
+        if state_Gin1 /= IDLE or (sensor_A_Gin1 = '1' and car_count < PARKING_CAPACITY) then
+            other_req := 1;  -- Gin1 has priority on a simultaneous request
+        else
+            other_req := 0;
+        end if;
 
         case state_Gin2 is
 
-            -- Waiting for a car; only react if there is at least one free spot
+            -- Waiting for a car; only react if a spot is free AND not reserved by the other gate
             when IDLE =>
-                if sensor_A_Gin2 = '1' and car_count < PARKING_CAPACITY then
+                if sensor_A_Gin2 = '1' and car_count + other_req < PARKING_CAPACITY then
                     next_state_Gin2 <= CAR_DETECTED;
                 end if;
 
-            -- Car in front of the barrier: open it (only while a spot is free)
+            -- Car in front of the barrier: open it (only while its spot is still guaranteed)
             when CAR_DETECTED =>
-                if car_count < PARKING_CAPACITY then
+                if car_count + other_busy < PARKING_CAPACITY then
                     barrier_Gin2 <= '1';
                 end if;
 
                 if sensor_B_Gin2 = '1' then
                     -- Car reached the rear sensor: it is passing through
                     next_state_Gin2 <= CAR_ENTERING;
-                elsif sensor_A_Gin2 = '0' or car_count >= PARKING_CAPACITY then
-                    -- Car left, or the other entry gate took the last spot
+                elsif sensor_A_Gin2 = '0' or car_count + other_busy >= PARKING_CAPACITY then
+                    -- Car left, or the spot is no longer available
                     next_state_Gin2 <= IDLE;
                 end if;
 
@@ -231,7 +242,6 @@ begin
             when CAR_ENTERING =>
                 barrier_Gin2 <= '1';
                 if sensor_A_Gin2 = '0' and sensor_B_Gin2 = '1' then
-                    -- Car has fully passed sensor A
                     next_state_Gin2 <= CAR_ENTERED;
                 elsif sensor_A_Gin2 = '1' and sensor_B_Gin2 = '0' then
                     -- Car reversed out
@@ -350,40 +360,21 @@ begin
     -- Car counter management
     -- =================================================================================
     countermgt : process(clk, nrst)
+        variable delta : integer range -2 to 2;
     begin
         if nrst = '0' then
             car_count <= 0;
         elsif rising_edge(clk) then
-            -- Handle simultaneous entry/exit
-            if (inc_Gin1 = '1' or inc_Gin2 = '1') and (dec_Gout1 = '1' or dec_Gout2 = '1') then
-                -- Simultaneous entry and exit
-                if (inc_Gin1 = '1' and inc_Gin2 = '1') and (dec_Gout1 = '1' and dec_Gout2 = '1') then
-                    -- 2 entering, 2 exiting: no change
-                    car_count <= car_count;
-                elsif (inc_Gin1 = '1' and inc_Gin2 = '1') then
-                    -- 2 entering, 1 exiting: +1
-                    car_count <= car_count + 1;
-                elsif (dec_Gout1 = '1' and dec_Gout2 = '1') then
-                    -- 1 entering, 2 exiting: -1
-                    car_count <= car_count - 1;
-                else
-                    -- 1 entering, 1 exiting: no change
-                    car_count <= car_count;
-                end if;
-            elsif inc_Gin1 = '1' or inc_Gin2 = '1' then
-                -- Only entries
-                if inc_Gin1 = '1' and inc_Gin2 = '1' then
-                    car_count <= car_count + 2;
-                else
-                    car_count <= car_count + 1;
-                end if;
-            elsif dec_Gout1 = '1' or dec_Gout2 = '1' then
-                -- Only exits
-                if dec_Gout1 = '1' and dec_Gout2 = '1' then
-                    car_count <= car_count - 2;
-                else
-                    car_count <= car_count - 1;
-                end if;
+            -- Net change of this clock cycle (several gates may fire at once)
+            delta := 0;
+            if inc_Gin1  = '1' then delta := delta + 1; end if;
+            if inc_Gin2  = '1' then delta := delta + 1; end if;
+            if dec_Gout1 = '1' then delta := delta - 1; end if;
+            if dec_Gout2 = '1' then delta := delta - 1; end if;
+
+            -- Apply the net change once, only if the result is valid
+            if (car_count + delta >= 0) and (car_count + delta <= PARKING_CAPACITY) then
+                car_count <= car_count + delta;
             end if;
         end if;
     end process;
