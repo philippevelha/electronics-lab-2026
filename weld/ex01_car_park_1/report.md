@@ -1,6 +1,6 @@
 # Exercise 1: Car_Park_1
 
-### Authors: Bonecher Samuele, Asha Rigada, Zontini Noah, Riana Date: 2/12/2026
+### Authors: Bonecher Samuele, Asha Rigada, Zontini Noah, Riana Florentina Mazilu Date: 2/12/2026
 
 ## Objectives and Specification
 
