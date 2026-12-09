@@ -12,7 +12,7 @@
 -- 2) Two cars enter from different gates (Gin1 and Gin2) sequentially.
 -- 3) One car tries to leave from an input gate, then it exits properly.
 -- 4) Three cars enter sequentially: two from Gin1 and one from Gin2.
--- 5) Three cars enter consecutively from Gin1 and a fourth one tries to enter when the parking lot is full.
+-- 5) Three cars enter consecutively from Gin2 and a fourth one tries to enter when the parking lot is full.
 -- ===========================================================================================================
 
 library ieee;
@@ -181,7 +181,8 @@ begin
         sensor_back_Gin1 <= '1';
         wait for 5 us;
         assert barrier_Gin1 = '0' report "Part 3: Barrier of Gin1 should remain closed as this is an input gate" severity warning;
-        
+        sensor_back_Gin1 <= '0';
+
         -- Now the car exits properly from Gout2
         sensor_front_Gout2 <= '1';
         wait for 2 us;
@@ -247,7 +248,7 @@ begin
         wait for 18 us;
 
         --------------------------------------------------------------------------------------------------------------
-        -- 5) Three cars enter consecutively from Gin1 and a fourth one tries to enter when the parking lot is full.
+        -- 5) Three cars enter consecutively from Gin2 and a fourth one tries to enter when the parking lot is full.
         -- Note: DUT should reject the fourth car (Red_Light active).
         --------------------------------------------------------------------------------------------------------------
         report ">>>>> SCENARIO 2: Part 5 <<<<<";
@@ -297,7 +298,7 @@ begin
         assert barrier_Gout1 = '0' report "Barrier Gout1 should be closed" severity warning;
         assert barrier_Gout2 = '0' report "Barrier Gout2 should be closed" severity warning;
 
-        report "Scenario 1 completed";
+        report "Scenario 2 completed";
         std.env.stop;
         wait;
     

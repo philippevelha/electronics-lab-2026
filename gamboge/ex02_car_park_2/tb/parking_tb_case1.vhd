@@ -1,21 +1,3 @@
--- =================================================================================
--- UNIVERSITY OF TRENTO - DISI Department
--- Digital Electronics Laboratory Practice
--- 
--- Testbench in VHDL for the parking lot controller - Scenario 1
--- IMPORTANT:
--- -> Make sure to replace "MODULE_NAME" and "architecture_name" with the actual names
--- -> Make sure the DUT entity ports match the port map connections below
--- -> The payment terminal happens at the exit gates (Gout1, Gout2)
--- -> This testbench assumes a parking lot capacity of 7 cars
---
--- Description of the test cases:
--- 1) Three cars enter sequentially from input gate Gin1.
--- 2) One car leaves normally from exit gate Gout1.
--- 3) Two cars enter simultaneously from the two input gates Gin1 and Gin2.
--- 4) One car enters from Gin2 and then two cars leave sequentially from Gout2.
--- 5) A car approaches the exit, but payment is not done.
--- =================================================================================
 
 library ieee;
 use ieee.std_logic_1164.all;

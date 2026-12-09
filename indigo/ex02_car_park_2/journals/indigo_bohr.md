@@ -8,8 +8,8 @@
 
 ## Decision log
 
-### Entry — 2026-11-25
-**Commit reference:** f28a2f8
+### Entry — 2026-12-2
+**Commit reference:** 97aa963
 
 **What I implemented or decided:**
 - Implemented the state machine for entry gates Gin1 and Gin2.
@@ -26,7 +26,20 @@
 - I initially forgot to open the barrier (barrier_Gin <= '1') once a car was detected with available capacity in CAR_DETECTED, which would block the car from driving to reach sensor_B.
 - When I first added barrier_Gin <= '1', I placed it inside the elsif sensor_B = '1' branch rather than unconditionally at the top of CAR_DETECTED. While waiting for the car to move, neither branch executed, so the barrier was still closed.
 ---
-<!-- Copy the block above for each significant commit. -->
+## Decision log
+
+### Entry — 2026-11-25
+**Commit reference:** f28a2f8
+
+**What I implemented or decided:**
+- I tested all testbenches to ensure the full working of the main program. The program was already working but the testbenches 2, 3 and 4 presented conflicting entity names. Changing the name of the entities solved the problem.
+
+**Why I structured it this way:**
+
+**What I am not sure about:**
+
+**What the simulation or hardware told me I was wrong about:**
+---
 
 ## Post-submission reflection
 

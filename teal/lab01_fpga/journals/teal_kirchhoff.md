@@ -8,7 +8,7 @@
 
 ## Decision log
 
-### Entry � 2026-11-11
+### Entry � 2026-11-18
 **Commit reference:** `<!-- paste: git log --oneline -1 -->`
 
 **What I implemented or decided:**
@@ -23,6 +23,22 @@ I'm still not sure about the reset. Up to now we decided to keep an arrow that g
 **What the simulation or hardware told me I was wrong about:**
 <!-- Leave blank now. Fill in when you find out. Most important field. -->
 
+
+### Entry � 2026-11-19
+**Commit reference:** 
+1165004 `<!-- paste: git log --oneline -1 -->`
+
+**What I implemented or decided:**
+I fixed the state diagram by adding a transition condition, counter>=10, and by adding the missing outputs in Idle state
+
+**Why I structured it this way:**
+The transition from wait_pass to right_pass and wrong_pass didnt check if the counter was greater than 10, so the passwords were checked immediately.
+
+**What I am not sure about:**
+I dont know if I have to write the self loops in every state or it is trivial
+
+**What the simulation or hardware told me I was wrong about:**
+<!-- Leave blank now. Fill in when you find out. Most important field. -->
 ---
 <!-- Copy the block above for each significant commit. -->
 
