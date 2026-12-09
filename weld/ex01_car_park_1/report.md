@@ -12,14 +12,16 @@ The entity definition, FSM States, display states and simulation scenarios were 
 
 ## State Diagram
 
-![State Diagram](src/State_Parking.drawio.png)
+![State Diagram](src/State_Parking.drawio.png)  
+
 [Assumptions Explanation](src/assumptions_explanation.md)
 
 ## Components
 
 The components were already defined, as the exercise asked to use exactly the specified entity definition.
 
-`   clk         : in  std_logic;
+```bash
+    clk         : in  std_logic;
     reset_n     : in  std_logic;              -- active low, asynchronous
     front_sensor: in  std_logic;
     back_sensor : in  std_logic;
@@ -28,7 +30,8 @@ The components were already defined, as the exercise asked to use exactly the sp
     GREEN_LED   : out std_logic;
     RED_LED     : out std_logic;
     HEX_1       : out std_logic_vector(6 downto 0); -- segments gfedcba
-    HEX_2       : out std_logic_vector(6 downto 0)`
+    HEX_2       : out std_logic_vector(6 downto 0) 
+```
 
 ## Results
 
