@@ -331,5 +331,44 @@ begin
         end case;
     end process;
 
+    -- Task 5: car counter
+    -- All four flags are added in the same clock cycle, so two cars that
+    -- finish entering/exiting at the same time are both counted
+    -- (with the if/elsif version of the handout one of them would be lost)
+    countermgt: process(clk, nrst)
+        variable next_count : integer;
+    begin
+        if nrst = '0' then
+            car_count <= 0;
+        elsif rising_edge(clk) then
+            next_count := car_count;
+
+            -- Handle increments from entry gates
+            if inc_Gin1 = '1' then
+                next_count := next_count + 1;
+            end if;
+            if inc_Gin2 = '1' then
+                next_count := next_count + 1;
+            end if;
+
+            -- Handle decrements from exit gates
+            if dec_Gout1 = '1' then
+                next_count := next_count - 1;
+            end if;
+            if dec_Gout2 = '1' then
+                next_count := next_count - 1;
+            end if;
+
+            -- Keep the value inside 0 .. PARKING_CAPACITY
+            if next_count > PARKING_CAPACITY then
+                car_count <= PARKING_CAPACITY;
+            elsif next_count < 0 then
+                car_count <= 0;
+            else
+                car_count <= next_count;
+            end if;
+        end if;
+    end process;
+
 end architecture;
 
