@@ -51,7 +51,7 @@ begin
   end process;
 
   -- Select the anode
-  with flick_counter( size - 1 downto size - 3 ) select
+  with flick_counter( size - 1 downto size - 2 ) select
     AN <=
       "1110" when "00",
       "1101" when "01",
@@ -59,11 +59,11 @@ begin
       "0111" when others;
 
   -- Select the digit
-  with flick_counter( size - 1 downto size - 3 ) select
+  with flick_counter( size - 1 downto size - 2 ) select
     digit <=
-      digit0 when "000",
-      digit1 when "001",
-      digit2 when "010",
+      digit0 when "00",
+      digit1 when "01",
+      digit2 when "10",
       digit3 when others;
 
   -- Decode the digit

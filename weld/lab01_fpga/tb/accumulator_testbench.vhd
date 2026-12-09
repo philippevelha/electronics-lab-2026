@@ -70,9 +70,9 @@ begin
  uut_test_proc : process
  begin
 
-    reset <= '1';
-    wait for 20 ns;
     reset <= '0';
+    wait for 20 ns;
+    reset <= '1';
 
     wait for 10 ns;
 

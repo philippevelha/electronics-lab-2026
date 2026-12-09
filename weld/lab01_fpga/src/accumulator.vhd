@@ -20,7 +20,7 @@ architecture Behavioral of accumulator is
   begin
     
   process ( clock, reset ) begin
-    if reset = '1' then
+    if reset = '0' then
       -- put the reset values
       acc_reg <= (others => '0');
     elsif rising_edge( clock ) then
