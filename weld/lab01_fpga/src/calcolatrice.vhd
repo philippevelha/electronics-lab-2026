@@ -110,19 +110,19 @@ begin
   the_alu : entity work.alu( Behavioral ) port map (
 -- Connect the alu to the accumulator and switches. 
 -- It also connects the internal signals to establish the operation
-    b => signed(sw_input),
     a => acc_out,
+    b => signed(sw_input),
     add => up_edge,
     subtract => down_edge,
-    multiply => left_edge,
-    divide => right_edge,
+    multiply => right_edge,
+    divide => left_edge,
     r => acc_in
   );
 -- Assigns the output of the corresponding debouncers to the internal signals
   do_add  <= up_edge;
   do_sub  <= down_edge;
-  do_mult <= left_edge;
-  do_div  <= right_edge;
+  do_mult <= right_edge;
+  do_div  <= left_edge;
    
   -- Declaration accumulator
   the_accumulator : entity work.accumulator( Behavioral )
