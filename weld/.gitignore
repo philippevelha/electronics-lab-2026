@@ -12,6 +12,10 @@
 */ip/
 *_synth_*/
 *_impl_*/
+*.sim/
+*.cache/
+*.ip_user_files/
+*.hw/
 
 # GHDL / ModelSim artifacts
 *.o
