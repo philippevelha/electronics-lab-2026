@@ -28,7 +28,7 @@ architecture Car_Park of Car_Parking_System_VHDL is
     constant DISPLAY_N          : std_logic_vector(6 downto 0) := "0101011";
     constant DISPLAY_G          : std_logic_vector(6 downto 0) := "0000010";
     constant DISPLAY_O          : std_logic_vector(6 downto 0) := "1000000";
-    constant DISPLAY_S          : std_logic_vector(6 downto 0) := "0100100";
+    constant DISPLAY_S          : std_logic_vector(6 downto 0) := "0010010";
     constant DISPLAY_P          : std_logic_vector(6 downto 0) := "0001100";
     constant DISPLAY_OFF        : std_logic_vector(6 downto 0) := "1111111";
 
