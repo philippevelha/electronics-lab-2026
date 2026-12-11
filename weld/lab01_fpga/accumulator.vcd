@@ -1,0 +1,134 @@
+$date
+  Fri Dec 11 10:05:38 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module numeric_std $end
+$upscope $end
+$scope module accumulator_testbench $end
+$var reg 1 ! clock $end
+$var reg 1 " reset $end
+$var reg 1 # acc_init $end
+$var reg 1 $ acc_enable $end
+$var reg 16 % acc_in[15:0] $end
+$var reg 16 & acc_out[15:0] $end
+$var reg 1 ' done $end
+$scope module uut $end
+$var reg 1 ( clock $end
+$var reg 1 ) reset $end
+$var reg 1 * acc_init $end
+$var reg 1 + acc_enable $end
+$var reg 16 , acc_in[15:0] $end
+$var reg 16 - acc_out[15:0] $end
+$var reg 16 . acc_reg[15:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+0!
+0"
+0#
+0$
+b0000000000000000 %
+b0000000000000000 &
+0'
+0(
+0)
+0*
+0+
+b0000000000000000 ,
+b0000000000000000 -
+b0000000000000000 .
+#5000000
+1!
+1(
+#10000000
+0!
+0(
+#15000000
+1!
+1(
+#20000000
+0!
+1"
+0(
+1)
+#25000000
+1!
+1(
+#30000000
+0!
+b0000000000000011 %
+0(
+b0000000000000011 ,
+#35000000
+1!
+1(
+#40000000
+0!
+1$
+0(
+1+
+#45000000
+1!
+b0000000000000011 &
+1(
+b0000000000000011 -
+b0000000000000011 .
+#50000000
+0!
+0$
+0(
+0+
+#55000000
+1!
+1(
+#60000000
+0!
+0(
+#65000000
+1!
+1(
+#70000000
+0!
+0(
+#75000000
+1!
+1(
+#80000000
+0!
+0(
+#85000000
+1!
+1(
+#90000000
+0!
+0(
+#95000000
+1!
+1(
+#100000000
+0!
+1#
+0(
+1*
+#105000000
+1!
+b0000000000000000 &
+1(
+b0000000000000000 -
+b0000000000000000 .
+#110000000
+0!
+0#
+1'
+0(
+0*

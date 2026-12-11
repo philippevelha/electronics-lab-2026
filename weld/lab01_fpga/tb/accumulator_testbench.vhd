@@ -52,6 +52,7 @@ signal acc_init : std_logic := '0';
 signal acc_enable : std_logic := '0';
 signal acc_in : signed(15 downto 0) := (others => '0');
 signal acc_out : signed(15 downto 0) := (others => '0');
+signal done : boolean := false;
 
 begin
 
@@ -65,7 +66,7 @@ begin
     acc_out    => acc_out
  );
 
- clock <= not(clock) after 5 ns;
+ clock <= not(clock) after 5 ns when not done else clock;
 
  uut_test_proc : process
  begin
@@ -88,7 +89,8 @@ begin
     acc_init <= '1';
     wait for 10 ns;
     acc_init <= '0';
-
+    
+    done <= true;
  wait;
  end process;
 

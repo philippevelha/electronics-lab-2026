@@ -16,6 +16,7 @@
 *.cache/
 *.ip_user_files/
 *.hw/
+*.runs/
 
 # GHDL / ModelSim artifacts
 *.o

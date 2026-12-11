@@ -22,6 +22,7 @@ signal clock : std_logic := '0';
 signal reset : std_logic := '0';
 signal bouncy : std_logic := '0';
 signal pulse : std_logic := '0';
+signal done : boolean := false;
 
 begin
 
@@ -33,7 +34,7 @@ begin
       pulse   => pulse
    );
 
-   clock <= not(clock) after 5 ns;
+   clock <= not(clock) after 5 ns when not done else clock;
 
    dut_test_proc : process
    begin
@@ -64,6 +65,7 @@ begin
       bouncy <= '0';
       wait for 100 ns;
 
+      done <= true;
    wait;
    end process;
 

@@ -16,7 +16,7 @@ entity accumulator is
 end accumulator;
 
 architecture Behavioral of accumulator is
-    signal acc_reg : signed(15 downto 0) := (others => '0');
+    signal acc_reg : signed(15 downto 0);
   begin
     
   process ( clock, reset ) begin

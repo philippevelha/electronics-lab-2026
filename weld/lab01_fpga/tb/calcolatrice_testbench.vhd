@@ -17,6 +17,7 @@ architecture Behavioral of calcolatrice_testbench is
   signal CA, CB, CC, CD, CE, CF, CG, DP : std_logic;
   signal AN : std_logic_vector( 3 downto 0 );
   signal BTNC, BTNU, BTNL, BTNR, BTND : std_logic;
+  signal done : boolean := false;
 begin
 
   -- Instantiate the dut
@@ -31,8 +32,11 @@ begin
   );
 
   process begin
-    clock <= '1'; wait for 5 ns;
-    clock <= '0'; wait for 5 ns;
+    while not done loop
+      clock <= '1'; wait for 5 ns;
+      clock <= '0'; wait for 5 ns;
+    end loop;
+    wait;
   end process;
 
   process begin
@@ -73,6 +77,8 @@ begin
     BTNR <= '1';
     wait for 11 ms;
     BTNR <= '0';
+    wait for 100 ns;
+    done <= true;
     wait;
   end process;
 

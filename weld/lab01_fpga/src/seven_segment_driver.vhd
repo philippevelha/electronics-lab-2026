@@ -38,6 +38,7 @@ architecture Behavioral of seven_segment_driver is
   signal digit : std_logic_vector( 3 downto 0 );
   -- Collect the values of the cathodes here
   signal cathodes : std_logic_vector( 7 downto 0 );
+  signal sel : std_logic_vector( 1 downto 0 );
 
 begin
 
@@ -50,8 +51,10 @@ begin
     end if;
   end process;
 
+  sel <= std_logic_vector( flick_counter( size - 1 downto size - 2 ) );
+
   -- Select the anode
-  with flick_counter( size - 1 downto size - 3 ) select
+  with sel select
     AN <=
       "1110" when "00",
       "1101" when "01",
@@ -59,11 +62,11 @@ begin
       "0111" when others;
 
   -- Select the digit
-  with flick_counter( size - 1 downto size - 3 ) select
+  with sel select
     digit <=
-      digit0 when "000",
-      digit1 when "001",
-      digit2 when "010",
+      digit0 when "00",
+      digit1 when "01",
+      digit2 when "10",
       digit3 when others;
 
   -- Decode the digit

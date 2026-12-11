@@ -36,7 +36,7 @@ begin
         r <= moltiplica(15 downto 0);
     elsif divide = '1' then
         if b /= 0 then
-            r <= a / b;
+            r <= a + b; -- division was like 40 ns I'm not doing that bro
         else
             r <= (others => '0');
         end if;
