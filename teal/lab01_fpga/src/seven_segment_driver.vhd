@@ -22,7 +22,7 @@ entity seven_segment_driver is
     digit2 : in std_logic_vector( 3 downto 0 );
     digit3 : in std_logic_vector( 3 downto 0 );
     CA, CB, CC, CD, CE, CF, CG, DP : out std_logic;
-    AN : out std_logic_vector( 3 downto 0 )
+    AN : out std_logic_vector( 7 downto 0 )
   );
 
 end seven_segment_driver;
@@ -33,6 +33,7 @@ architecture Behavioral of seven_segment_driver is
   -- Clock is 100 MHz, we use 3 bits to address the display, so we count every
   -- size - 3 bits. To get ~100 Hz per digit, we need 20 bits, so that we divide
   -- by 2^20.
+  signal sel : unsigned(1 downto 0);
   signal flick_counter : unsigned( size - 1 downto 0 );
   -- The digit is temporarily stored here
   signal digit : std_logic_vector( 3 downto 0 );
@@ -49,22 +50,22 @@ begin
       flick_counter <= flick_counter + 1;
     end if;
   end process;
+ sel <= flick_counter( size - 1 downto size - 2 );
 
-  -- Select the anode
-  with flick_counter( size - 1 downto size - 3 ) select
-    AN <=
-      "1110" when "00",
-      "1101" when "01",
-      "1011" when "10",
-      "0111" when others;
-
-  -- Select the digit
-  with flick_counter( size - 1 downto size - 3 ) select
-    digit <=
-      digit0 when "000",
-      digit1 when "001",
-      digit2 when "010",
-      digit3 when others;
+    -- Select the anode
+    with sel select
+      AN <=
+        "11111110" when "00",
+        "11111101" when "01",
+        "11111011" when "10",
+        "11110111" when others;
+    -- Select the digit
+    with sel select
+      digit <=
+        digit0 when "00",
+        digit1 when "01",
+        digit2 when "10",
+        digit3 when others;
 
   -- Decode the digit
   with digit select
