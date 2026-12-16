@@ -7,14 +7,14 @@ use IEEE.NUMERIC_STD.ALL;
 entity calcolatrice is
   Port (
 -- Enter port declarations here:
-    -- * One clock input
-    -- * One reset input
-    -- * One input for the "SW" switches
-    -- * One output for the "LED" LEDs
-    -- * Inputs for the "BTNC, BTNU, BTNL, BTNR, BTND" buttons
-	
+    clk : in std_logic; -- * One clock input
+    reset : in std_logic; -- * One reset input
+    SW : in std_logic_vector( 15 downto 0 ); -- * One input for the "SW" switches
+    LED : out std_logic_vector( 15 downto 0 ); -- * One output for the "LED" LEDs
+    BTNC, BTNU, BTNL, BTNR, BTND : in std_logic; -- * Inputs for the "BTNC, BTNU, BTNL, BTNR, BTND" buttons
+
     CA, CB, CC, CD, CE, CF, CG, DP : out std_logic; --! modify the constraint file accordingly
-    AN : out std_logic_vector( 7 downto 0 );
+    AN : out std_logic_vector( 7 downto 0 )
 
   );
 end calcolatrice;
@@ -39,7 +39,7 @@ begin
   -- Buttons Declaration:
   center_detect : entity work.debouncer(Behavioral)
   port map (
-    clock   => clock,
+    clock   => clk,
     reset   => reset,
     bouncy  => BTNC,
     pulse   => center_edge
@@ -47,22 +47,34 @@ begin
   
   up_detect : entity work.debouncer(Behavioral)
   port map (
-    -- link and connect the button
+    clock   => clk,
+    reset   => reset,
+    bouncy  => BTNU,
+    pulse   => up_edge
   );
   
   down_detect : entity work.debouncer(Behavioral)
   port map (
-    -- link and connect the button
+    clock   => clk,
+    reset   => reset,
+    bouncy  => BTND,
+    pulse   => down_edge
   );
   
   left_detect : entity work.debouncer(Behavioral)
   port map (
-    -- link and connect the button
+    clock   => clk,
+    reset   => reset,
+    bouncy  => BTNL,
+    pulse   => left_edge
   );
 
   right_detect : entity work.debouncer(Behavioral)
   port map (
-    -- link and connect the button
+    clock   => clk,
+    reset   => reset,
+    bouncy  => BTNR,
+    pulse   => right_edge
   );
   
   -- Instantiate the seven segment display driver
@@ -70,7 +82,7 @@ begin
   generic map ( 
      size => 21 
   ) port map (
-    clock => clock,
+    clock => clk,
     reset => reset,
     digit0 => display_value( 3 downto 0 ),
     digit1 => display_value( 7 downto 4 ),
@@ -93,24 +105,41 @@ begin
               
   -- Instantiate the ALU
   the_alu : entity work.alu( Behavioral ) port map (
--- Connect the alu to the accumulator and switches. 
--- It also connects the internal signals to establish the operation
-  );
+        a        => acc_out,
+        b        => signed(sw_input),
+        add      => do_add,
+        subtract => do_sub,
+        multiply => do_mult,
+        divide   => do_div,
+        r        => acc_in
+    );
 -- Assigns the output of the corresponding debouncers to the internal signals
   do_add  <= up_edge;
-  do_sub  <= ...
-  do_mult <= ...
-  do_div  <= ..
+  do_sub  <= down_edge;
+  do_mult <= left_edge;
+  do_div  <= right_edge;    
    
   -- Declaration accumulator
   the_accumulator : entity work.accumulator( Behavioral )
   port map(
-    -- Connect accumulator
+      clock      => clk,
+        reset      => reset,
+        acc_init   => acc_init,
+        acc_enable => acc_enable,
+        acc_in     => acc_in,
+        acc_out    => acc_out
   );
- -- Assigns the output value to display value
-  display_value <= std_logic_vector( ... );
-   -- Assign acc_enable and acc_init as delivered
-  acc_enable <= ...
-  acc_init <= ...;
+   -- Assigns the output value to display value
+      display_value <= std_logic_vector( acc_out );
+      -- Assign acc_enable and acc_init as delivered
+      acc_enable <= do_add or do_sub or do_mult or do_div;
+      acc_init   <= center_edge;
+
+  -- Assigns the output value to display value
+      display_value <= std_logic_vector( acc_out );
+      -- Assign acc_enable and acc_init as delivered
+      acc_enable <= do_add or do_sub or do_mult or do_div;
+      acc_init   <= center_edge;
+
 
 end Behavioral;
