@@ -1,6 +1,6 @@
-# Journal — Lab 1 — FPGA Implementation
+# Journal ï¿½ Lab 1 ï¿½ FPGA Implementation
 
-> **You:** `teal_tesla` · **Group:** `teal` · **Opened:** 2026-11-11
+> **You:** `teal_tesla` ï¿½ **Group:** `teal` ï¿½ **Opened:** 2026-11-11
 > The code in this folder is shared with your group. **This journal is yours alone.**
 > Write entries as you work, not after the fact.
 
@@ -8,21 +8,20 @@
 
 ## Decision log
 
-### Entry — 2026-11-11
+### Entry ï¿½ 2026-12-16
 **Commit reference:** `<!-- paste: git log --oneline -1 -->`
 
 **What I implemented or decided:**
-<!-- 2–4 sentences. Be specific about architecture choices. -->
-
+i've implemented calcolatrice.vhd, i had to chose how to connect thing with the others files 
+and added the seven_segment_driver
 **Why I structured it this way:**
 <!-- What alternatives did you consider? Why did you reject them? -->
 
 **What I am not sure about:**
-<!-- Honest uncertainty. Never graded for correctness — only for presence. -->
+if the accumulator works well and if the debouncer and the seven segment can work togheder 
 
 **What the simulation or hardware told me I was wrong about:**
-<!-- Leave blank now. Fill in when you find out. Most important field. -->
-
+about some connection between calcolatrice and alu
 ---
 <!-- Copy the block above for each significant commit. -->
 
