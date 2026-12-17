@@ -1,6 +1,6 @@
-# Journal — Exercise 2 — Car Park 2
+# Journal â€” Exercise 2 â€” Car Park 2
 
-> **You:** `madder_bode` · **Group:** `madder` · **Opened:** 2026-11-11
+> **You:** `madder_bode` Â· **Group:** `madder` Â· **Opened:** 2026-11-11
 > The code in this folder is shared with your group. **This journal is yours alone.**
 > Write entries as you work, not after the fact.
 
@@ -8,17 +8,17 @@
 
 ## Decision log
 
-### Entry — 2026-11-11
-**Commit reference:** `<!-- paste: git log --oneline -1 -->`
+### Entry â€” 2026-25-11
+**Commit reference:** `5bf3ef73064cc6bc10e9d42a0bd1b66813ec8790`
 
 **What I implemented or decided:**
-<!-- 2–4 sentences. Be specific about architecture choices. -->
+I told everyone how to initialize a local repository in order to use github in the right way and so I pushed an intial version just to make a base for everyone to download 
 
 **Why I structured it this way:**
-<!-- What alternatives did you consider? Why did you reject them? -->
+The "structure" is just the sigasi project and the rest are the files that were given
 
 **What I am not sure about:**
-<!-- Honest uncertainty. Never graded for correctness — only for presence. -->
+Why are the files already made? What are we supposed to actually do? Why I don't understand anything about this labs, what we should do, how it should be done, ecc...? 
 
 **What the simulation or hardware told me I was wrong about:**
 <!-- Leave blank now. Fill in when you find out. Most important field. -->
