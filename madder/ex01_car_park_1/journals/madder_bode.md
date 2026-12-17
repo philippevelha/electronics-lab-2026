@@ -45,11 +45,13 @@ As I said earlier, I made the mistake of writing the passwords into the register
 ## Post-submission reflection
 
 **What worked and why:**
+I worked on the vhdl files, correcting them and making the waves to check them because someone needed to do that.
 
 **What I would change and why:**
-<!-- Be specific. Reference commit hashes. -->
+Nothing much because everything seems to work and it's functional.
 
 **What assumption did I carry in from the previous exercise that I had to revise here:**
 <!-- Required from Exercise 2 onward. -->
 
 **What part of this was my own contribution, and what did I learn from a teammate:**
+It wasn't really a "learn from a teammate" but rather collectively as a group we understood what was correct (because it functioned) and what was wrong and went along.
