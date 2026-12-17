@@ -26,10 +26,13 @@ Near the end of the waveform, seg stayed at 7E as the input changed from −1000
 ## Post-submission reflection
 
 **What worked and why:**
+Comparing the ALU output with the stored result made the timing clear. At 465 ns the ALU had already calculated 2 − 8 = −6, while the accumulator still held 8. At 475 ns the next rising edge stored −6. This was the clearest example of the difference between combinational and sequential logic in my design.
 
 **What I would change and why:**
 Comparing the ALU output with the stored result made the timing clear. At 465 ns the ALU had already calculated 2 − 8 = −6, while the accumulator still held 8. At 475 ns the next rising edge stored −6. This was the clearest example of the difference between combinational and sequential logic in my design.
 
+**What assumption did I carry in from the previous exercise that I had to revise here**
+In the introductory XOR exercise, I could check an output from the current switch values alone. That approach was incomplete for the calculator. To explain why the output stayed at 17 when the input changed to −4, I also needed the previous stored value, the enable signal and the clock edge.
 
 **What part of this was my own contribution, and what did I learn from a teammate:**
 I ran the simulations on my PC, opened the VCD files in VaporView and checked the component waveforms against the calculator results. I used ChatGPT to help generate the VHDL and testbenches, interpret the waveforms and draft this journal. I have no specific teammate feedback recorded for these sessions.
