@@ -1,8 +1,3 @@
--- LAB 1 | Signed accumulator calculator | VHDL-2008
--- These five entities compile in order in a single file.
--- The top level is "calculator" at the end of the file.
-
--- 1. Synchronize a pushbutton and produce ONE clock pulse per stable press.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -78,7 +73,7 @@ begin
                 product := a * b;  -- 32 x 32 gives a 64-bit product
                 alu_result <= product(31 downto 0);
             when others =>
-                alu_result <= b;   -- idle or conflicting operations: keep B
+                alu_result <= b;   
         end case;
     end process;
 end architecture;
