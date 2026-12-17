@@ -9,7 +9,7 @@
 ## Decision log
 
 ### Entry — 2026-12-17 — Reading the Calculator and other testbench
-**Commit reference:** `<!-- paste: git log --oneline -1 -->`
+**Commit reference:** `<!-- 7e403496254c0e06e82c622c0866871d758d2147  -->`
 
 **What I implemented or decided:**
 I ran tb_seven_segment and followed value, position, an and seg through one complete scan. The 1234 test made the scan order easy to check because all four digits were different.
