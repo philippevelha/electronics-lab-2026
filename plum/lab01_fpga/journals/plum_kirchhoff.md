@@ -1,6 +1,6 @@
-# Journal — Lab 1 — FPGA Implementation
+# Journal â€” Lab 1 â€” FPGA Implementation
 
-> **You:** `plum_kirchhoff` · **Group:** `plum` · **Opened:** 2026-11-11
+> **You:** `plum_kirchhoff` Â· **Group:** `plum` Â· **Opened:** 2026-11-11
 > The code in this folder is shared with your group. **This journal is yours alone.**
 > Write entries as you work, not after the fact.
 
@@ -8,32 +8,28 @@
 
 ## Decision log
 
-### Entry — 2026-11-11
+### Entry â€” 2026-12-17 â€” Reading the Calculator and other testbench
 **Commit reference:** `<!-- paste: git log --oneline -1 -->`
 
 **What I implemented or decided:**
-<!-- 2–4 sentences. Be specific about architecture choices. -->
+I ran tb_seven_segment and followed value, position, an and seg through one complete scan. The 1234 test made the scan order easy to check because all four digits were different.
 
 **Why I structured it this way:**
-<!-- What alternatives did you consider? Why did you reject them? -->
+The four digits share seven segment lines. The active-low an signal selects one digit at a time, and seg determines what appears there. The testbench gives each digit two clock cycles, so a complete scan takes 80 ns.
 
 **What I am not sure about:**
-<!-- Honest uncertainty. Never graded for correctness — only for presence. -->
+I could check the segment patterns in simulation. I couldnâ€™t verify the FPGA pin assignments, the visible refresh rate or the brightness of the physical display.
 
 **What the simulation or hardware told me I was wrong about:**
-<!-- Leave blank now. Fill in when you find out. Most important field. -->
-
----
-<!-- Copy the block above for each significant commit. -->
+Near the end of the waveform, seg stayed at 7E as the input changed from âˆ’1000 to 10000. The changing an signal showed that scanning continued. Both values need five positions, so the driver displayed a dash in each of the four available positions.
 
 ## Post-submission reflection
 
 **What worked and why:**
 
 **What I would change and why:**
-<!-- Be specific. Reference commit hashes. -->
+Comparing the ALU output with the stored result made the timing clear. At 465 ns the ALU had already calculated 2 âˆ’ 8 = âˆ’6, while the accumulator still held 8. At 475 ns the next rising edge stored âˆ’6. This was the clearest example of the difference between combinational and sequential logic in my design.
 
-**What assumption did I carry in from the previous exercise that I had to revise here:**
-<!-- Required from Exercise 2 onward. -->
 
 **What part of this was my own contribution, and what did I learn from a teammate:**
+I ran the simulations on my PC, opened the VCD files in VaporView and checked the component waveforms against the calculator results. I used ChatGPT to help generate the VHDL and testbenches, interpret the waveforms and draft this journal. I have no specific teammate feedback recorded for these sessions.
