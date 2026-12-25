@@ -84,30 +84,30 @@ begin
     --------------------------------------------------------------------------------
     -- Instantiate the DUT
     --------------------------------------------------------------------------------
-    dut : entity work.MODULE_NAME(architecture_name)
+    dut : entity work.Parking_Controller(Behavioral)
         port map (
-            -- Inputs  
-            YOUR_MODULE_clk               => Clk,
-            YOUR_MODULE_nrst              => nRst,
-            YOUR_MODULE_payment_request   => payment_request,
-            YOUR_MODULE_payment_done      => payment_done,
-            YOUR_MODULE_sensor_A_Gin1     => sensor_front_Gin1,
-            YOUR_MODULE_sensor_B_Gin1     => sensor_back_Gin1,
-            YOUR_MODULE_sensor_A_Gin2     => sensor_front_Gin2,
-            YOUR_MODULE_sensor_B_Gin2     => sensor_back_Gin2,
-            YOUR_MODULE_sensor_A_Gout1    => sensor_front_Gout1,
-            YOUR_MODULE_sensor_B_Gout1    => sensor_back_Gout1,
-            YOUR_MODULE_sensor_A_Gout2    => sensor_front_Gout2,
-            YOUR_MODULE_sensor_B_Gout2    => sensor_back_Gout2,
-            -- Outputs
-            YOUR_MODULE_payment_accepted   => payment_accepted,
-            YOUR_MODULE_barrier_Gin1       => barrier_Gin1,
-            YOUR_MODULE_barrier_Gin2       => barrier_Gin2,
-            YOUR_MODULE_barrier_Gout1      => barrier_Gout1,
-            YOUR_MODULE_barrier_Gout2      => barrier_Gout2,
-            YOUR_MODULE_Green_Light        => Green_Light,
-            YOUR_MODULE_Red_Light          => Red_Light,
-            YOUR_MODULE_display            => display  -- optional output
+            --! Inputs  
+            clk               => Clk,
+            nrst              => nRst,
+            payment_done      => payment_done,
+            sensor_A_Gin1     => sensor_front_Gin1,
+            sensor_B_Gin1     => sensor_back_Gin1,
+            sensor_A_Gin2     => sensor_front_Gin2,
+            sensor_B_Gin2     => sensor_back_Gin2,
+            sensor_A_Gout1    => sensor_front_Gout1,
+            sensor_B_Gout1    => sensor_back_Gout1,
+            sensor_A_Gout2    => sensor_front_Gout2,
+            sensor_B_Gout2    => sensor_back_Gout2,
+            --! Outputs
+            payment_request   => payment_request,
+            payment_accepted   => payment_accepted,
+            barrier_Gin1       => barrier_Gin1,
+            barrier_Gin2       => barrier_Gin2,
+            barrier_Gout1      => barrier_Gout1,
+            barrier_Gout2      => barrier_Gout2,
+            Green_Light        => Green_Light,
+            Red_Light          => Red_Light,
+            display            => display  -- optional output
   );
 
     --------------------------------------------------------------------------------
@@ -246,7 +246,7 @@ begin
         sensor_front_Gout1 <= '1';
         wait for 5 us;
         -- Payment system simulation
-        assert payment_request = '0' report "Part 4: Payment request not signaled for car exiting Gate 1" severity warning;
+        assert payment_request = '1' report "Part 4: Payment request not signaled for car exiting Gate 1" severity warning;
         payment_done <= '1';
         wait for 0.1 us;
         payment_done <= '0';
@@ -266,7 +266,7 @@ begin
         sensor_front_Gout2 <= '1';
         wait for 5 us;
         -- Payment system simulation
-        assert payment_request = '0' report "Part 4: Payment request not signaled for car exiting Gate 2" severity warning;
+        assert payment_request = '1' report "Part 4: Payment request not signaled for car exiting Gate 2" severity warning;
         payment_done <= '1';
         wait for 0.1 us;
         payment_done <= '0';
@@ -336,7 +336,10 @@ begin
         assert barrier_Gin2 = '0' report "Barrier Gin2 should be closed" severity warning;
         assert barrier_Gout1 = '0' report "Barrier Gout1 should be closed" severity warning;
         assert barrier_Gout2 = '0' report "Barrier Gout2 should be closed" severity warning;
-    
+
+        report ">>>>> SCENARIO 4: SIMULATION FINISHED <<<<<";
+        wait;  -- stop here (otherwise the process restarts from the top)
+
     end process;
 
 end architecture;

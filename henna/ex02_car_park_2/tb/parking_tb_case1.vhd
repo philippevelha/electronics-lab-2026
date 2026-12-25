@@ -221,7 +221,7 @@ begin
             sensor_front_Gout2 <= '1';
             wait for 5 us;
             -- Payment system simulation
-            assert payment_request='0'  report "Part 4: Payment request not high before payment done at Gout2" severity warning;
+            assert payment_request = '1'  report "Part 4: Payment request not high before payment done at Gout2" severity warning;
             payment_done <= '1';
             wait for 0.1 us;
             payment_done <= '0';
@@ -274,7 +274,10 @@ begin
         assert barrier_Gin2 = '0' report "Barrier Gin2 should be closed" severity warning;
         assert barrier_Gout1 = '0' report "Barrier Gout1 should be closed" severity warning;
         assert barrier_Gout2 = '0' report "Barrier Gout2 should be closed" severity warning;
-    
+
+        report ">>>>> SCENARIO 1: SIMULATION FINISHED <<<<<";
+        wait;  -- stop here (otherwise the process restarts from the top)
+
     end process;
 
 end architecture;
