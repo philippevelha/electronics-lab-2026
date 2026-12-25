@@ -370,5 +370,30 @@ begin
         end if;
     end process;
 
-end architecture;
+    -- Task 6: 7-segment display of the AVAILABLE spots
+    -- (same segment codes as the int_to_7seg table of the handout,
+    --  written as a process here instead of a function)
+    display_decoder: process(car_count)
+    begin
+        case PARKING_CAPACITY - car_count is
+            when 0      => display <= "0000001";  -- Display '0'
+            when 1      => display <= "1001111";  -- Display '1'
+            when 2      => display <= "0010010";  -- Display '2'
+            when 3      => display <= "0000110";  -- Display '3'
+            when 4      => display <= "1001100";  -- Display '4'
+            when 5      => display <= "0100100";  -- Display '5'
+            when 6      => display <= "0100000";  -- Display '6'
+            when 7      => display <= "0001111";  -- Display '7'
+            when others => display <= "1111111";  -- Error
+        end case;
+    end process;
 
+    -- Control indicator lights
+    Green_Light <= '1' when car_count < PARKING_CAPACITY else '0';
+    Red_Light   <= '1' when car_count = PARKING_CAPACITY else '0';
+
+    -- Payment request / accepted from either exit gate
+    payment_request  <= payment_request_Gout1  or payment_request_Gout2;
+    payment_accepted <= payment_accepted_Gout1 or payment_accepted_Gout2;
+
+end architecture;
