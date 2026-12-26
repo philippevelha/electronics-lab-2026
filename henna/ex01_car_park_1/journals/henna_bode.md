@@ -5,6 +5,23 @@
 > Write entries as you work, not after the fact.
 
 ---
+
+### Entry � 2026-12-26
+**Commit reference:** `d6dfb4d [FIX] Return to IDLE from STOP`
+
+**What I implemented or decided:**
+I added a transition from STOP to IDLE. When back_sensor returns to 0, the FSM now checks front_sensor: if it is 1 a second car is waiting, so it goes to WAIT_PASSWORD, otherwise it goes back to IDLE. I also added a fifth scenario to the testbench, with one long vehicle that covers both sensors.
+
+
+**Why I structured it this way:**
+I added to the journals the FSM diagram. I traced it by hand: RIGHT_PASS -> STOP -> WAIT_PASSWORD -> WRONG_PASS, so the FSM got stuck with no car at the gate. During STOP the FSM cannot tell one long vehicle from two close cars, because both sensors are 1 in both cases. It can only tell when back_sensor returns to 0, so I put the check there. It needs no new states.
+
+**What I am not sure about:**
+
+**What the simulation or hardware told me I was wrong about:**
+When testing this extra scenario failed a few times. The FSM was correct, but in the testbench I had swapped the sensors: I cleared back_sensor before front_sensor. The vehicle reaches front_sensor first, so it also leaves it first. After swapping the two lines the test passed.
+
+---
 ### Entry � 2026-11-25
 **Commit reference:** `e6f20a8 [IMPL] Complete FSM`
 
