@@ -153,7 +153,36 @@ begin
         report "S4: Asynchronous reset successful";
         
         reset_n <= '1';
+
+
         
+        -- Extra scenario to test if the system can handle a long vehicle that triggers both sensors
+        report "--- SCENARIO 5: Long Vehicle ---";
+        front_sensor <= '0';             -- clearing from previous scenario
+        wait for clk_period * 2;
+
+        front_sensor <= '1';
+        password_1 <= "01"; -- Input correct password
+        password_2 <= "10";
+        -- Wait for 10-cycle delay + 1 cycle for state transition
+        wait for clk_period * 12; 
+        
+        check(HEX_1 = "0000010" and HEX_2 = "1000000", "S5: Display should be 'GO'");
+        report "S5: Correct password processed, transition to RIGHT_PASS";
+
+        back_sensor <= '1';              -- vehicle covers both sensors
+        wait for clk_period * 2;
+        check(HEX_1 = "0100100" and HEX_2 = "0001100", "S5: Display should be 'SP' (STOP)");
+        report "S5: Long vehicle detected, system entered STOP";
+        
+        front_sensor <= '0';              -- vehicle clears front sensor but still covers back sensor
+        wait for clk_period * 2;
+
+        back_sensor <= '0';            -- vehicle clears back sensor: fully passed
+        wait for clk_period * 2;
+        check(HEX_1 = "1111111" and HEX_2 = "1111111", "S5: System should return to IDLE");
+        report "S5: Long vehicle passed";
+
 
         -- SUMMARY
 
