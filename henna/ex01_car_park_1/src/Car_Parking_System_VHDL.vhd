@@ -115,8 +115,10 @@ begin
         HEX_1   <= "0100100"; -- S [the task said it is drawn like a 5]
         HEX_2   <= "0001100"; -- P
 
-        if back_sensor = '0' then   --back sensor sees car 1 passing so the gate is now free
-          next_state <= WAIT_PASSWORD;
+        if back_sensor = '0' and front_sensor = '1' then
+          next_state <= WAIT_PASSWORD;   -- a second car is really there
+        elsif back_sensor = '0' then
+          next_state <= IDLE;            -- it was one long vehicle
         end if;
 
     end case;
