@@ -8,23 +8,21 @@
 
 ## Decision log
 
-### Entry — 2026-11-11
-**Commit reference:** `<!-- paste: git log --oneline -1 -->`
+### Entry - 2026-12-29
+**Commit reference:** `90125e5 [FIX] Count cars that enter or exit at the same time`
 
 **What I implemented or decided:**
-<!-- 2–4 sentences. Be specific about architecture choices. -->
+I fixed the car counter in `Parking_Controller.vhd`. The `if/elsif` chain is now four separate `if`s, one per gate, that update a variable `count`. The result is assigned to `car_count` at the end.
 
 **Why I structured it this way:**
-<!-- What alternatives did you consider? Why did you reject them? -->
+With `elsif`, only one gate was counted per clock cycle. I used a variable because it updates immediately, while with the signal only the last assignment would count.
 
 **What I am not sure about:**
-<!-- Honest uncertainty. Never graded for correctness — only for presence. -->
 
 **What the simulation or hardware told me I was wrong about:**
-<!-- Leave blank now. Fill in when you find out. Most important field. -->
+Test case 3 failed: two cars entered together but only one was counted, so later the barrier at Gout2 did not open for the second car. After the fix, all four test cases run without errors.
 
 ---
-<!-- Copy the block above for each significant commit. -->
 
 ## Post-submission reflection
 
