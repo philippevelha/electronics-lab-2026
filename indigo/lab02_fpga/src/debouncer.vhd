@@ -53,7 +53,7 @@ begin
 
   -- Create a delayed version of the stable signal
   process ( clock, reset ) begin
-  if reset = '0' then
+  if reset = '1' then
     delayed_stable_value <= '0';
     elsif rising_edge( clock ) then
     delayed_stable_value <= stable_value;

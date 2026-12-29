@@ -52,7 +52,7 @@ end entity controlunit;
 
 architecture rtl of controlunit is
     --type definition
-    type PIG_STATE is (INITIAL, BEGINNING, ROLLING, ONE, ROLLHOLD, TEST, WIN);
+    type PIG_STATE is (INITIAL, BEGINNING, ROLLING, ONE, ROLLHOLD, LOADTR, TEST, WIN);
     --Signal definition
     signal PIG_CURRENT_STATE : PIG_STATE;
     begin
@@ -114,9 +114,9 @@ if rising_edge(clock) then
         when ROLLHOLD =>
         
             if HOLD = '1' then
-                PIG_CURRENT_STATE <= TEST;
-                CP <= not CP; 
-                if CP = '1' then 
+                PIG_CURRENT_STATE <= LOADTR;
+                -- FIX: CP = 0 is player 1 (TR1), CP = 1 is player 2 (TR2), as in Figure 6-30
+                if CP = '0' then 
                     LDT1 <= '1'; 
                 else 
                     LDT2 <= '1'; 
@@ -129,12 +129,17 @@ if rising_edge(clock) then
                 end if;
             end if; 
 
+        when LOADTR =>
+            -- FIX: wait for TR1/TR2 to be updated before testing for the win
+            PIG_CURRENT_STATE <= TEST;
+
         when TEST =>
        
 
             if WN = '1' then
                 PIG_CURRENT_STATE <= WIN;
             else
+                CP <= not CP; -- FIX: the player only changes if nobody has won
                 PIG_CURRENT_STATE <= BEGINNING;
             end if;
         when WIN =>

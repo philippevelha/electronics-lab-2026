@@ -81,8 +81,8 @@ Port(
     RSSU   : in std_logic; --! Reset SUR register
     RST1   : in std_logic; --! Reset TR1 register
     RST2   : in std_logic; --! Reset TR2 register
-    CP     : inout std_logic; --! current player (register outside)
-    FP     : inout std_logic; --! First player (register outside)
+    CP     : in std_logic; --! current player (register outside)
+    FP     : in std_logic; --! First player (register outside)
     DIGIT0 : out std_logic_vector( 3 downto 0 ); --! digit to the right
     DIGIT1 : out std_logic_vector( 3 downto 0 ); --! 2nd digit to the left
     DIGIT2 : out std_logic_vector( 3 downto 0 ); --! 3rd digit to the left
@@ -280,19 +280,24 @@ begin
 		else
 		tmrCntrBlink <= tmrCntrBlink +1;
 		end if;
+		-- FIX: LEDs off when there is no win, they could stay on in the next game
+		if BP1 = '0' then
+		LED(15 downto 14) <= "00";
+		cs := '0';
+		end if;
 	end if;
 
 end process;
 
-
+-- CP = 0: player 1, LED 7 (left score). CP = 1: player 2, LED 6 (right score)
 checkcp : process(CP)
 begin
 LED(7) <= '0';
 LED(6) <= '0';
     if CP='1' then
-        LED(7) <= '1';
-        else
         LED(6) <= '1';
+        else
+        LED(7) <= '1';
     end if;
 end process;
 
