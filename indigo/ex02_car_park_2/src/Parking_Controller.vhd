@@ -314,21 +314,18 @@ end case;
 end process;
 
 countermgt: process(clk, nrst)
+variable count : integer;
 begin
 if nrst = '0' then
 car_count <= 0;
 elsif rising_edge(clk) then
-    -- Handle increments from entry gates
-if inc_Gin1 = '1' then
-car_count <= car_count + 1;
-elsif inc_Gin2 = '1' then
-car_count <= car_count + 1;
--- Handle decrements from exit gates
-elsif dec_Gout1 = '1' then
-car_count <= car_count - 1;
-elsif dec_Gout2 = '1' then
-car_count <= car_count - 1;
-end if;
+-- Separate ifs, so that simultaneous cars are all counted
+count := car_count;
+if inc_Gin1 = '1' then count := count + 1; end if;
+if inc_Gin2 = '1' then count := count + 1; end if;
+if dec_Gout1 = '1' then count := count - 1; end if;
+if dec_Gout2 = '1' then count := count - 1; end if;
+car_count <= count;
 end if;
 end process;
 
