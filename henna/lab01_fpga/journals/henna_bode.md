@@ -7,6 +7,47 @@
 ---
 
 ## Decision log
+### Entry � 2026-12-30
+**Commit reference:** `1f4991e [IMPL] Lab1 calculator: ALU`
+
+**What I implemented or decided:**
+I implemented the ALU of the calculator starting from the professor's skeleton. It is a combinational block that computes a + b, a - b, a * b or a simplified division on 16-bit signed numbers.
+
+I also added two cases to the given testbench: a negative result (3 - 8 = -5) and an overflow (300 * 200).
+
+**Why I structured it this way:**
+The process starts with r <= a, so r always has a value. 
+The operand a is the accumulator and b the switches, so the subtraction is "previous result minus new number". 
+The multiplication is outside the process and always computed, the process only selects its result. 
+I replaced the division with a shift, because the slides do not ask for it and a real division fails when b = 0.
+
+**What I am not sure about:**
+Same doubt as previous entry.
+
+**What the simulation or hardware told me I was wrong about:**
+I was already familiar with signed numbers, but not with how to write them in VHDL. The overflow test gives -5536 instead of 60000, because the result wraps modulo 2^16.
+
+---
+
+### Entry � 2026-12-30
+**Commit reference:** `6eb7c3e [IMPL] Lab1 calculator: accumulator`
+
+**What I implemented or decided:**
+I implemented the accumulator of the calculator, starting from the professor's skeleton. It is a 16-bit register that keeps the last result: acc_init sets it to 0, acc_enable stores the value coming from the ALU, and otherwise it keeps its value. 
+
+I also fixed a typo in the given testbench (`reset <= 10';` instead of `reset <= '1';`), which did not compile.
+
+**Why I structured it this way:**
+I used a clocked process with an asynchronous reset, like the state register of the car park. There is no final else, because a register has to keep its value when nothing is active. The ports are signed and not std_logic_vector, because the calculator also has to work with negative numbers.
+
+**What I am not sure about:**
+How to put all the pieces together with my group mates...
+
+**What the simulation or hardware told me I was wrong about:**
+I got a few syntax errors because I confused the symbols. I put a semicolon after the last port, and I wrote `acc_in <= acc_out` instead of `acc_out <= acc_in`.
+The (fixed) simulation showed the value 3 stored at 45 ns, on the rising edge of the clock and not when acc_enable goes to 1 at 40 ns.
+
+---
 
 ### Entry � 2026-12-30
 **Commit reference:** `6eb7c3e [IMPL] Lab1 calculator: accumulator`
