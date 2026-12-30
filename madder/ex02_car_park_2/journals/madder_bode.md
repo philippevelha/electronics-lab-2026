@@ -24,7 +24,20 @@ Why are the files already made? What are we supposed to actually do? Why I don't
 <!-- Leave blank now. Fill in when you find out. Most important field. -->
 
 ---
-<!-- Copy the block above for each significant commit. -->
+### Entry — 2026-30-12
+**Commit reference:** `b3076999754d1b54baf3ddbff86014b91b990f29`
+
+**What I implemented or decided:**
+I fixed the carpark2gates file checking for the other state (Gout1<->Gout2 and Gin1<->Gin2) so that the payment and the counting of the available parking lot (that are common variables) gets accesed one at the time. Then modified the delta variable to make it from -2 to 2 (so it doesn't initialize a 32bit integer); added the return to IDLE that was missing in certain cases and finally fixed the testebenches that didn't stop quite right. P.S. I also made the commit for Dimal Anushka when he sent the files to me.
+
+**Why I structured it this way:**
+I structured like this (the gout and gin thing) because it's the only clean way, the other option was to add delay but even then just checking weather the other stops being in the same state is enough. The IDLE thing is needed from the FSM so that was necessary. For the testbenches I just followed the "Best Practice" that I found online (I asked AI what was the best way to stop a testbench)
+
+**What I am not sure about:**
+Maybe I should have put the condition only in gout2 and gin2 so that the second entrance/exit has the constraints and the first one is free but if it works i guess it doesn't matter? I'm not really sure about the IDLE in the FSM I should check it again to be sure that that IDLE goes there.
+
+**What the simulation or hardware told me I was wrong about:**
+Nothing because the only change I made was something not on the testbenches (the concurrent payment and the concurrent parking when there is free parking space)
 
 ## Post-submission reflection
 
