@@ -11,6 +11,7 @@ end entity;
 architecture sim of parking_tb_case3 is
     constant CLOCK_FREQUENCY    : integer := 100e6;
     constant CLOCK_PERIOD       : time := 1000 ms / CLOCK_FREQUENCY;
+    signal sim_done : boolean := false;
 
     signal Clk                  : std_logic := '0';
     signal nRst                 : std_logic := '1';
@@ -34,7 +35,7 @@ architecture sim of parking_tb_case3 is
     signal display              : std_logic_vector(6 downto 0);
 
 begin
-    Clk <= not Clk after CLOCK_PERIOD / 2;
+    Clk <= not Clk after CLOCK_PERIOD / 2 when not sim_done else '0';
 
     dut : entity work.Parking_Controller(Behavioral)
         port map (
@@ -61,7 +62,6 @@ begin
         );
 
     stim_proc : process
-        variable i : integer;
     begin
         report ">>>>> SCENARIO 3: reset <<<<<";
         nRst <= '0';
@@ -115,7 +115,7 @@ begin
         report ">>>>> SCENARIO 3: Part 3 <<<<<";
         sensor_front_Gout1 <= '1';
         wait for 5 us;
-        assert payment_request = '0'
+        assert payment_request = '1'
             report "Part 3: Payment request should be high before payment (tb bug)"
             severity warning;
         payment_done <= '1';
@@ -137,7 +137,7 @@ begin
 
         sensor_front_Gout2 <= '1';
         wait for 2 us;
-        assert payment_request = '0'
+        assert payment_request = '1'
             report "Part 3: Payment request should be high before payment (tb bug)"
             severity warning;
         payment_done <= '1';
@@ -230,6 +230,7 @@ begin
         assert barrier_Gout2 = '0' report "Barrier Gout2 should be closed" severity warning;
 
         report ">>>>> SCENARIO 3: DONE <<<<<";
+        sim_done <= true;
         wait;
     end process;
 

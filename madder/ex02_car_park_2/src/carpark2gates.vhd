@@ -1,4 +1,3 @@
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -89,15 +88,20 @@ begin
     -- =====================================================================
     -- Input Gate Gin1
     -- =====================================================================
-    gin1 : process(state_Gin1, sensor_A_Gin1, sensor_B_Gin1, car_count)
+    gin1 : process(state_Gin1, state_Gin2, sensor_A_Gin1, sensor_B_Gin1, car_count)
+        variable reserved : integer range 0 to 1;
     begin
         next_state_Gin1 <= state_Gin1;
         barrier_Gin1    <= '0';
         inc_Gin1        <= '0';
+        reserved        :=  0 ;
 
         case state_Gin1 is
             when IDLE =>
-                if sensor_A_Gin1 = '1' and car_count < PARKING_CAPACITY then
+                if state_Gin2 /= IDLE then
+                    reserved := 1;
+                end if;
+                if sensor_A_Gin1 = '1' and (car_count + reserved) < PARKING_CAPACITY then
                     next_state_Gin1 <= CAR_DETECTED;
                 end if;
 
@@ -129,17 +133,22 @@ begin
     -- =====================================================================
     -- Input Gate Gin2
     -- =====================================================================
-    gin2 : process(state_Gin2, sensor_A_Gin2, sensor_B_Gin2, car_count)
+    gin2 : process(state_Gin2, state_Gin1, sensor_A_Gin1, sensor_A_Gin2, sensor_B_Gin2, car_count)
+        variable reserved : integer range 0 to 1;
     begin
         next_state_Gin2 <= state_Gin2;
         barrier_Gin2    <= '0';
         inc_Gin2        <= '0';
+        reserved        :=  0 ;
 
         case state_Gin2 is
-            when IDLE =>
-                if sensor_A_Gin2 = '1' and car_count < PARKING_CAPACITY then
-                    next_state_Gin2 <= CAR_DETECTED;
-                end if;
+        when IDLE =>
+            if state_Gin1 /= IDLE or sensor_A_Gin1 = '1' then
+                reserved := 1;
+            end if;
+            if sensor_A_Gin2 = '1' and (car_count + reserved) < PARKING_CAPACITY then
+                next_state_Gin2 <= CAR_DETECTED;
+            end if;
 
             when CAR_DETECTED =>
                 barrier_Gin2 <= '1';
@@ -189,6 +198,8 @@ begin
                 if payment_done = '1' then
                     pay_acc_Gout1    <= '1';
                     next_state_Gout1 <= PAYMENT_OK;
+                elsif sensor_A_Gout1 = '0' then
+                    next_state_Gout1 <= IDLE;
                 end if;
 
             when PAYMENT_OK =>
@@ -202,6 +213,8 @@ begin
                 barrier_Gout1 <= '1';
                 if sensor_A_Gout1 = '0' and sensor_B_Gout1 = '1' then
                     next_state_Gout1 <= CAR_EXITED;
+                elsif sensor_A_Gout1 = '1' and sensor_B_Gout1 = '0' then 
+                    next_state_Gout1 <= PAYMENT_OK;
                 end if;
 
             when CAR_EXITED =>
@@ -236,6 +249,8 @@ begin
                 if payment_done = '1' then
                     pay_acc_Gout2    <= '1';
                     next_state_Gout2 <= PAYMENT_OK;
+                elsif sensor_A_Gout2 = '0' then
+                    next_state_Gout2 <= IDLE;
                 end if;
 
             when PAYMENT_OK =>
@@ -249,6 +264,8 @@ begin
                 barrier_Gout2 <= '1';
                 if sensor_A_Gout2 = '0' and sensor_B_Gout2 = '1' then
                     next_state_Gout2 <= CAR_EXITED;
+                elsif sensor_A_Gout2 = '1' and sensor_B_Gout2 = '0' then 
+                    next_state_Gout2 <= PAYMENT_OK;
                 end if;
 
             when CAR_EXITED =>
@@ -264,7 +281,7 @@ begin
     -- Counter management (handles simultaneous events via delta)
     -- =====================================================================
     countermgt : process(clk, nrst)
-        variable delta : integer;
+        variable delta : integer range -2 to 2; -- So that it's not a 32bit integer 
     begin
         if nrst = '0' then
             car_count <= 0;
