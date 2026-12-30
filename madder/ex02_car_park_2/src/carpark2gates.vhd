@@ -178,7 +178,7 @@ begin
     -- =====================================================================
     -- Exit Gate Gout1
     -- =====================================================================
-    gout1 : process(state_Gout1, sensor_A_Gout1, sensor_B_Gout1,
+    gout1 : process(state_Gout1, state_Gout2, sensor_A_Gout1, sensor_B_Gout1,
                     payment_done, car_count)
     begin
         next_state_Gout1 <= state_Gout1;
@@ -195,7 +195,7 @@ begin
 
             when WAIT_PAYMENT =>
                 pay_req_Gout1 <= '1';
-                if payment_done = '1' then
+                if payment_done = '1' and state_Gout2 /= WAIT_PAYMENT then
                     pay_acc_Gout1    <= '1';
                     next_state_Gout1 <= PAYMENT_OK;
                 elsif sensor_A_Gout1 = '0' then
@@ -229,7 +229,7 @@ begin
     -- =====================================================================
     -- Exit Gate Gout2
     -- =====================================================================
-    gout2 : process(state_Gout2, sensor_A_Gout2, sensor_B_Gout2,
+    gout2 : process(state_Gout2, state_Gout1, sensor_A_Gout2, sensor_B_Gout2,
                     payment_done, car_count)
     begin
         next_state_Gout2 <= state_Gout2;
@@ -246,7 +246,7 @@ begin
 
             when WAIT_PAYMENT =>
                 pay_req_Gout2 <= '1';
-                if payment_done = '1' then
+                if payment_done = '1' and state_Gout1 /= WAIT_PAYMENT then
                     pay_acc_Gout2    <= '1';
                     next_state_Gout2 <= PAYMENT_OK;
                 elsif sensor_A_Gout2 = '0' then
