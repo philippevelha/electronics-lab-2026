@@ -30,11 +30,12 @@ It helped me understand what other things could be wrong even if the code compil
 ## Post-submission reflection
 
 **What worked and why:**
-
+The FSM worked as intended in the main operating scenarios. The testbenches, especially the waveforms, were super useful for understanding what was wrong with the code especially telling when it changed state unexpectedly.
 **What I would change and why:**
-<!-- Be specific. Reference commit hashes. -->
+I wanted to find a way to make it possible so that when the car was passing through the gate both front_sensor and back_sensor would become of value '1' at the same time for a bit but I wasn't able since it made the FSM change state to STOP.
 
 **What assumption did I carry in from the previous exercise that I had to revise here:**
 <!-- Required from Exercise 2 onward. -->
 
 **What part of this was my own contribution, and what did I learn from a teammate:**
+I contributed to the design and implementation of the VHDL code. I also developed the testbench and tested the different scenarios.
