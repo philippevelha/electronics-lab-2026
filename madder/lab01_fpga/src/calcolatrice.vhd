@@ -54,7 +54,7 @@ begin
   up_detect : entity work.debouncer(Behavioral)
   port map (
     -- link and connect the button
-    clock => clock;
+    clock => clock,
     reset   => reset,
     bouncy  => BTNU,
     pulse   => up_edge
@@ -118,24 +118,36 @@ begin
   the_alu : entity work.alu( Behavioral ) port map (
 -- Connect the alu to the accumulator and switches. 
 -- It also connects the internal signals to establish the operation
-
-
+	a => signed(sw_input),
+	b => acc_out,
+	add => do_add,
+	subtract => do_sub,
+	multiply => do_mult,
+	divide => do_div,
+	r => acc_in
   );
 -- Assigns the output of the corresponding debouncers to the internal signals
   do_add  <= up_edge;
-  do_sub  <= ...
-  do_mult <= ...
-  do_div  <= ..
+  do_sub  <= down_edge;
+  do_mult <= left_edge;
+  do_div  <= right_edge;
    
   -- Declaration accumulator
   the_accumulator : entity work.accumulator( Behavioral )
   port map(
     -- Connect accumulator
+  clock      => clock,
+  reset      => reset,
+  acc_init   => acc_init,
+  acc_enable => acc_enable,
+  acc_in     => acc_in,
+  acc_out    => acc_out 
+	  
   );
  -- Assigns the output value to display value
-  display_value <= std_logic_vector( ... );
+  display_value <= std_logic_vector( acc_out );
    -- Assign acc_enable and acc_init as delivered
-  acc_enable <= ...
-  acc_init <= ...;
+  acc_enable <= up_edge or down_edge or left_edge or right_edge;
+  acc_init   <= center_edge;
 
 end Behavioral;
