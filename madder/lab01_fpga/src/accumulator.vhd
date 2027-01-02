@@ -11,7 +11,7 @@ entity accumulator is
     -- * The input that reset the outputs (Central Button) "acc_init".
     -- * An input that enables the out of the accumulator  "acc_enable"
     -- * An ipunt of a 16 bit signed                        "acc_in"
-    -- * An output of a 16 bit signed                       "acc_out"
+    -- * An output of a 16 bit signed                       "acc_out" . 
 
     clock : in std_logic;
     reset : in std_logic;
@@ -41,3 +41,5 @@ begin
   acc_out <= temp_acc;
 
 end Behavioral;
+
+        
