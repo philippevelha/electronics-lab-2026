@@ -36,7 +36,7 @@ architecture behavioral of debouncer is
   begin
 
   process ( clock, reset ) begin
-    if reset = '0' then
+    if reset = '1' then
       -- reset counter, stable and candidate value
       counter <= counter_size;
       stable_value <= '0';
@@ -63,7 +63,7 @@ architecture behavioral of debouncer is
 
   -- Process that creates a delayed version of the stable signal (delayed_stable_value)
   process ( clock, reset ) begin
-    if reset = '0' then
+    if reset = '1' then
       -- Assignment of reset value
       delayed_stable_value <= '0';
     elsif rising_edge( clock ) then
