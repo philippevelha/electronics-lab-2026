@@ -11,7 +11,7 @@ entity debouncer is
     -- * A "clock" clock input
     -- * A "reset" reset input
     -- * An input for the "bouncy" button
-    -- * One output for the "pulse" pulse
+    -- * One output for the "pulse" pulse . 
     
     clock : in std_logic;
     reset : in std_logic;
@@ -77,4 +77,3 @@ architecture behavioral of debouncer is
            '0';
 
 end behavioral;
-
