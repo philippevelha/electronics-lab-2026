@@ -22,21 +22,22 @@ entity accumulator is
   );
 end accumulator;
 
-architecture Behavioral of accumulator is begin
+architecture Behavioral of accumulator is 
+  signal temp_acc : signed(15 downto 0) := (others => '0');
+begin
 
   process (clock, reset) begin
     if reset = '1' then
-      -- put the reset values
-      acc_out <= (others => '0');
+      temp_acc <= (others => '0');
     elsif rising_edge(clock) then
-      -- if acc_init is active reset the outputs otherwise acc_enable is enable
-      -- put the input accessible to the ouput.
       if acc_init = '1' then
-        acc_out <= (others => '0');
+        temp_acc <= (others => '0');
       elsif acc_enable = '1' then
-        acc_out <= acc_in;
+        temp_acc <= acc_in;
       end if;
     end if;
   end process;
+
+  acc_out <= temp_acc;
 
 end Behavioral;
