@@ -20,7 +20,7 @@ entity calcolatrice is
     BTNC, BTNU, BTNL, BTNR, BTND : in std_logic;
 	
     CA, CB, CC, CD, CE, CF, CG, DP : out std_logic; --! modify the constraint file accordingly (do it with vivado plzzz)
-    AN : out std_logic_vector( 7 downto 0 )
+    AN : out std_logic_vector( 3 downto 0 )
 
   );
 end calcolatrice;
