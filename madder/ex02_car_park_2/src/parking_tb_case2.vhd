@@ -25,7 +25,7 @@ architecture sim of parking_tb_case2 is
     signal sensor_front_Gout2   : std_logic := '0';
     signal sensor_back_Gout2    : std_logic := '0';
     signal payment_accepted     : std_logic;
-    signal payment_request      : std_logic := '0';
+    signal payment_request      : std_logic;
     signal barrier_Gin1         : std_logic;
     signal barrier_Gin2         : std_logic;
     signal barrier_Gout1        : std_logic;

@@ -38,6 +38,8 @@ architecture Behavioral of Parking_Controller is
     signal state_Gin2, next_state_Gin2   : gate_state_type;
     signal state_Gout1, next_state_Gout1 : exit_state_type;
     signal state_Gout2, next_state_Gout2 : exit_state_type;
+    signal payment_done_prev             : std_logic := '0';
+    signal payment_pulse                 : std_logic;
 
     signal car_count : integer range 0 to PARKING_CAPACITY := 0;
 
@@ -67,21 +69,24 @@ architecture Behavioral of Parking_Controller is
 
 begin
 
+    payment_pulse <= payment_done and not payment_done_prev;
     -- =====================================================================
     -- State register (async reset, sync update)
     -- =====================================================================
     stateregister : process(clk, nrst)
     begin
         if nrst = '0' then
-            state_Gin1  <= IDLE;
-            state_Gin2  <= IDLE;
-            state_Gout1 <= IDLE;
-            state_Gout2 <= IDLE;
+            state_Gin1        <= IDLE;
+            state_Gin2        <= IDLE;
+            state_Gout1       <= IDLE;
+            state_Gout2       <= IDLE;
+            payment_done_prev <= '0';
         elsif rising_edge(clk) then
-            state_Gin1  <= next_state_Gin1;
-            state_Gin2  <= next_state_Gin2;
-            state_Gout1 <= next_state_Gout1;
-            state_Gout2 <= next_state_Gout2;
+            state_Gin1        <= next_state_Gin1;
+            state_Gin2        <= next_state_Gin2;
+            state_Gout1       <= next_state_Gout1;
+            state_Gout2       <= next_state_Gout2;
+            payment_done_prev <= payment_done;
         end if;
     end process;
 
@@ -178,8 +183,8 @@ begin
     -- =====================================================================
     -- Exit Gate Gout1
     -- =====================================================================
-    gout1 : process(state_Gout1, state_Gout2, sensor_A_Gout1, sensor_B_Gout1,
-                    payment_done, car_count)
+    gout1 : process(state_Gout1, sensor_A_Gout1, sensor_B_Gout1,
+                    payment_pulse, car_count)
     begin
         next_state_Gout1 <= state_Gout1;
         barrier_Gout1    <= '0';
@@ -195,8 +200,7 @@ begin
 
             when WAIT_PAYMENT =>
                 pay_req_Gout1 <= '1';
-                if payment_done = '1' and state_Gout2 /= WAIT_PAYMENT then
-                    pay_acc_Gout1    <= '1';
+                if payment_pulse = '1' then
                     next_state_Gout1 <= PAYMENT_OK;
                 elsif sensor_A_Gout1 = '0' then
                     next_state_Gout1 <= IDLE;
@@ -230,7 +234,7 @@ begin
     -- Exit Gate Gout2
     -- =====================================================================
     gout2 : process(state_Gout2, state_Gout1, sensor_A_Gout2, sensor_B_Gout2,
-                    payment_done, car_count)
+                    payment_pulse, car_count)
     begin
         next_state_Gout2 <= state_Gout2;
         barrier_Gout2    <= '0';
@@ -246,8 +250,7 @@ begin
 
             when WAIT_PAYMENT =>
                 pay_req_Gout2 <= '1';
-                if payment_done = '1' and state_Gout1 /= WAIT_PAYMENT then
-                    pay_acc_Gout2    <= '1';
+                if payment_pulse = '1' and state_Gout1 /= WAIT_PAYMENT then
                     next_state_Gout2 <= PAYMENT_OK;
                 elsif sensor_A_Gout2 = '0' then
                     next_state_Gout2 <= IDLE;

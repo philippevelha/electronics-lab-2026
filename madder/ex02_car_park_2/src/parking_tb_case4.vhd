@@ -25,7 +25,7 @@ architecture sim of parking_tb_case4 is
     signal sensor_front_Gout2   : std_logic := '0';
     signal sensor_back_Gout2    : std_logic := '0';
     signal payment_accepted     : std_logic;
-    signal payment_request      : std_logic := '0';
+    signal payment_request      : std_logic;
     signal barrier_Gin1         : std_logic;
     signal barrier_Gin2         : std_logic;
     signal barrier_Gout1        : std_logic;
@@ -110,9 +110,9 @@ begin
         -- Part 2: wrong-direction entry at Gout2
         report ">>>>> SCENARIO 4: Part 2 <<<<<";
         wait for 11 us;
-        sensor_front_Gout2 <= '1';
+        sensor_back_Gout2 <= '1';
         wait for 0.5 us;
-        sensor_front_Gout2 <= '0';
+        sensor_back_Gout2 <= '0';
         wait for 0.5 us;
         assert barrier_Gout2 = '0'
             report "Part 2: Barrier at Gout2 should NOT open for wrong-direction entry"
@@ -120,7 +120,6 @@ begin
         assert payment_accepted = '0'
             report "Part 2: Payment at Gout2 should not be accepted"
             severity warning;
-        sensor_back_Gout2 <= '0';
         wait for 20 us;
 
         -- Part 3: 4 cars alternating

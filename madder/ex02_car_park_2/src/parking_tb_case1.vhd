@@ -58,7 +58,7 @@ architecture sim of parking_tb_case1 is
     -- DUT output signals
     --------------------------------------------------------------------------------
     -- Payment terminal output
-    signal payment_request      : std_logic := '0'; --! Payment process requested
+    signal payment_request      : std_logic; --! Payment process requested
     signal payment_accepted     : std_logic; --! Payment process succesfully completed
   
     --! Access gates outputs
@@ -259,7 +259,7 @@ begin
         sensor_back_Gout1 <= '0';
         assert barrier_Gout1 = '0' report "Part 5: Barrier opened without payment at Gout1" severity warning;
         assert payment_accepted = '0' report "Part 5: Payment accepted without payment at Gout1" severity warning;
-
+        sensor_front_Gout1 <= '0';
         wait for 30 us;
 
         --------------------------------------------------------------------------------
@@ -268,7 +268,6 @@ begin
         report ">>>>> SCENARIO 1: Final checks <<<<<";
         assert Green_Light = '1' report "Green light should be ON (spots available)" severity warning;
         assert Red_Light = '0' report "Red light should be OFF (spots available)" severity warning; 
-        -- assert unsigned(display) = 3 report "Display should show 3 cars inside" severity warning;
         assert barrier_Gin1 = '0' report "Barrier Gin1 should be closed" severity warning;
         assert barrier_Gin2 = '0' report "Barrier Gin2 should be closed" severity warning;
         assert barrier_Gout1 = '0' report "Barrier Gout1 should be closed" severity warning;

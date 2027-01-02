@@ -25,7 +25,7 @@ architecture sim of parking_tb_case3 is
     signal sensor_front_Gout2   : std_logic := '0';
     signal sensor_back_Gout2    : std_logic := '0';
     signal payment_accepted     : std_logic;
-    signal payment_request      : std_logic := '0';
+    signal payment_request      : std_logic;
     signal barrier_Gin1         : std_logic;
     signal barrier_Gin2         : std_logic;
     signal barrier_Gout1        : std_logic;
@@ -116,7 +116,7 @@ begin
         sensor_front_Gout1 <= '1';
         wait for 5 us;
         assert payment_request = '1'
-            report "Part 3: Payment request should be high before payment (tb bug)"
+            report "Part 3: Payment request should be high before payment"
             severity warning;
         payment_done <= '1';
         wait for 0.1 us;
@@ -138,7 +138,7 @@ begin
         sensor_front_Gout2 <= '1';
         wait for 2 us;
         assert payment_request = '1'
-            report "Part 3: Payment request should be high before payment (tb bug)"
+            report "Part 3: Payment request should be high before payment"
             severity warning;
         payment_done <= '1';
         wait for 0.1 us;
