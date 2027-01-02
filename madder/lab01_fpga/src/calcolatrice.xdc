@@ -1,4 +1,4 @@
-## Basys 3 constraints for calcolatrice
+## Basys 3 constraints for calcolatrice. 
 
 # Clock (100 MHz)
 set_property -dict {PACKAGE_PIN W5 IOSTANDARD LVCMOS33} [get_ports clock]
